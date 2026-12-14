@@ -1,0 +1,1903 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>สไลด์โชว์ออฟไลน์ — รูปภาพ &amp; วิดีโอ</title>
+  <style>
+    :root {
+      --bg: #0f0b1a;
+      --surface: #181228;
+      --surface-2: #221a38;
+      --border: #322752;
+      --ink: #f5f3ff;
+      --muted: #a79bc8;
+      --brand: #8b5cf6;
+      --brand-hover: #7c3aed;
+      --brand-ink: #ffffff;
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --stage-bg: #000000;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 8px 24px rgba(8, 4, 18, 0.45);
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-6: 24px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Sukhumvit Set", "Thonburi", "Tahoma", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    /* App Shell */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 11, 26, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: var(--space-3) var(--space-4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #a855f7, #6d28d9);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: #fff;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-text p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.1s ease, opacity 0.16s ease;
+      white-space: nowrap;
+      background: transparent;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn:focus-visible,
+    select:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: var(--brand-ink);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--brand-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      border-color: var(--border);
+      color: var(--ink);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #2d224a;
+      border-color: #473673;
+    }
+
+    .btn-ghost {
+      color: var(--muted);
+      padding: 7px 10px;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      color: var(--ink);
+      background: var(--surface-2);
+    }
+
+    .btn-danger-ghost {
+      color: #f87171;
+      padding: 7px 10px;
+    }
+
+    .btn-danger-ghost:hover:not(:disabled) {
+      background: var(--danger-soft);
+      color: #fca5a5;
+    }
+
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-icon-sm {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: 6px;
+    }
+
+    /* Main Workspace Layout */
+    .workspace {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: var(--space-4);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+
+    @media (min-width: 960px) {
+      .workspace {
+        padding: var(--space-6);
+        grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
+        align-items: start;
+        gap: var(--space-6);
+      }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* Stage Container */
+    .stage-card {
+      overflow: hidden;
+    }
+
+    .stage-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--stage-bg);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .stage-viewport.drag-over::after {
+      content: "วางไฟล์รูปภาพหรือวิดีโอที่นี่เพื่อเพิ่มลงคิว";
+      position: absolute;
+      inset: 12px;
+      z-index: 30;
+      border: 2px dashed var(--brand);
+      border-radius: var(--radius);
+      background: rgba(15, 11, 26, 0.86);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 600;
+      color: #fff;
+      pointer-events: none;
+    }
+
+    /* Empty Stage */
+    .stage-empty {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: var(--space-6);
+      background: radial-gradient(circle at center, #22183d 0%, #0d0917 100%);
+    }
+
+    .empty-icon-ring {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(139, 92, 246, 0.38);
+      display: grid;
+      place-items: center;
+      color: var(--brand);
+      margin-bottom: var(--space-4);
+    }
+
+    .stage-empty h2 {
+      margin: 0 0 var(--space-2);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .stage-empty p {
+      margin: 0 0 var(--space-4);
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 420px;
+    }
+
+    .empty-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-2);
+    }
+
+    /* Slide Layers for Transitions */
+    .slide-layers {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .slide-slot {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+      opacity: 0;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .slide-slot.active {
+      opacity: 1;
+      z-index: 2;
+      pointer-events: auto;
+    }
+
+    .slide-slot.exiting {
+      z-index: 1;
+    }
+
+    .slide-slot img,
+    .slide-slot video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .stage-viewport.fit-cover .slide-slot img,
+    .stage-viewport.fit-cover .slide-slot video {
+      object-fit: cover;
+    }
+
+    /* Transition Animations */
+    .anim-fade-in {
+      animation: fadeIn 0.65s ease forwards;
+    }
+    .anim-fade-out {
+      animation: fadeOut 0.65s ease forwards;
+    }
+
+    .anim-slide-in-next {
+      animation: slideInNext 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .anim-slide-out-next {
+      animation: slideOutNext 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .anim-slide-in-prev {
+      animation: slideInPrev 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .anim-slide-out-prev {
+      animation: slideOutPrev 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .anim-zoom-in {
+      animation: zoomIn 0.75s ease forwards;
+    }
+    .anim-zoom-out {
+      animation: fadeOut 0.75s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes fadeOut {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+    @keyframes slideInNext {
+      from { opacity: 1; transform: translateX(100%); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideOutNext {
+      from { opacity: 1; transform: translateX(0); }
+      to { opacity: 0.4; transform: translateX(-30%); }
+    }
+    @keyframes slideInPrev {
+      from { opacity: 1; transform: translateX(-100%); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideOutPrev {
+      from { opacity: 1; transform: translateX(0); }
+      to { opacity: 0.4; transform: translateX(30%); }
+    }
+    @keyframes zoomIn {
+      from { opacity: 0; transform: scale(1.07); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Stage Error Overlay */
+    .stage-error-box {
+      padding: var(--space-4) var(--space-6);
+      border-radius: var(--radius);
+      background: rgba(24, 18, 40, 0.94);
+      border: 1px solid var(--border);
+      text-align: center;
+      max-width: 380px;
+    }
+
+    .stage-error-box p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .stage-error-box strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+
+    /* Stage Progress Bar */
+    .stage-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.14);
+      z-index: 10;
+    }
+
+    .stage-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--brand);
+      transition: width 0.08s linear;
+    }
+
+    /* Preview Control Bar (Below Stage) */
+    .stage-controls {
+      padding: var(--space-3) var(--space-4);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+      background: var(--surface);
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .now-playing {
+      font-size: 13px;
+      color: var(--muted);
+      min-width: 0;
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .now-playing strong {
+      color: var(--ink);
+      font-weight: 600;
+      margin-right: 6px;
+    }
+
+    /* Fullscreen / Theater Mode */
+    .stage-viewport.is-theater {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      width: 100vw;
+      height: 100vh;
+      aspect-ratio: auto;
+      border-radius: 0;
+    }
+
+    .stage-viewport.is-theater.hide-ui {
+      cursor: none;
+    }
+
+    .theater-hud {
+      display: none;
+      position: absolute;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%);
+      z-index: 25;
+      background: rgba(20, 14, 36, 0.84);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 8px 14px;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .stage-viewport.is-theater .theater-hud {
+      display: flex;
+    }
+
+    .stage-viewport.is-theater.hide-ui .theater-hud {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 10px);
+    }
+
+    .theater-hud .hud-index {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      padding: 0 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hud-divider {
+      width: 1px;
+      height: 20px;
+      background: rgba(255, 255, 255, 0.16);
+      margin: 0 4px;
+    }
+
+    /* Sidebar Column */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .card-header {
+      padding: var(--space-4);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .card-body {
+      padding: var(--space-4);
+    }
+
+    /* Settings Form */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3);
+    }
+
+    @media (max-width: 480px) {
+      .settings-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .input-control,
+    .select-control {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .input-control:hover,
+    .select-control:hover {
+      border-color: #4c3b7a;
+    }
+
+    .duration-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .duration-wrap .input-control {
+      padding-right: 54px;
+    }
+
+    .duration-unit {
+      position: absolute;
+      right: 12px;
+      font-size: 13px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    /* Toggle Switch Row */
+    .toggle-btn {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .toggle-btn:hover {
+      border-color: #4c3b7a;
+    }
+
+    .toggle-pill {
+      width: 34px;
+      height: 18px;
+      border-radius: 999px;
+      background: #453769;
+      position: relative;
+      transition: background 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .toggle-pill::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.18s ease;
+    }
+
+    .toggle-btn[aria-pressed="true"] .toggle-pill {
+      background: var(--brand);
+    }
+
+    .toggle-btn[aria-pressed="true"] .toggle-pill::after {
+      transform: translateX(16px);
+    }
+
+    /* Playlist */
+    .playlist-toolbar {
+      padding: var(--space-3) var(--space-4);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .playlist-toolbar-left,
+    .playlist-toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .playlist-list {
+      list-style: none;
+      margin: 0;
+      padding: var(--space-2);
+      max-height: 430px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .playlist-empty {
+      padding: 36px var(--space-4);
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .playlist-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.02);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .playlist-item:hover {
+      background: var(--surface-2);
+      border-color: var(--border);
+    }
+
+    .playlist-item.is-active {
+      background: rgba(139, 92, 246, 0.18);
+      border-color: rgba(139, 92, 246, 0.5);
+    }
+
+    .playlist-item.dragging {
+      opacity: 0.45;
+    }
+
+    .playlist-item.drag-target {
+      border-top: 2px solid var(--brand);
+    }
+
+    .drag-handle {
+      color: var(--muted);
+      cursor: grab;
+      display: grid;
+      place-items: center;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .item-thumb {
+      width: 52px;
+      height: 36px;
+      border-radius: 6px;
+      background: #0d0917;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      position: relative;
+    }
+
+    .item-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .item-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .item-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .item-meta {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .item-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    /* Hidden file inputs */
+    .sr-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    /* Keyboard Hints */
+    .shortcuts-bar {
+      padding: var(--space-3) var(--space-4);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-top: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.18);
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    /* Footer Credit */
+    .app-footer {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: var(--space-4) var(--space-6) var(--space-6);
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .app-footer a {
+      color: #c4b5fd;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(196, 181, 253, 0.35);
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .app-footer a:hover {
+      color: var(--ink);
+      border-bottom-color: var(--brand);
+    }
+
+    .app-footer a:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Hidden File Inputs -->
+  <input id="fileInput" class="sr-input" type="file" multiple accept="image/*,video/*">
+  <input id="folderInput" class="sr-input" type="file" webkitdirectory directory multiple accept="image/*,video/*">
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="14" rx="2"></rect>
+            <polygon points="10 8.5 15.5 11 10 13.5 10 8.5" fill="currentColor" stroke="none"></polygon>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="18" x2="12" y2="21"></line>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>สไลด์โชว์ออฟไลน์</h1>
+          <p>เปิดรูปภาพสลับวิดีโอ วนลูปอัตโนมัติ (ทำงานได้โดยไม่ใช้เน็ต)</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btnAddFilesTop" type="button" class="btn btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          เพิ่มไฟล์
+        </button>
+        <button id="btnStartShow" type="button" class="btn btn-primary" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+          เริ่มเล่นเต็มจอ
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+    <!-- Left Column: Preview Stage & Playback Controls -->
+    <section class="card stage-card" aria-label="พื้นที่แสดงสไลด์โชว์">
+      <div id="stageViewport" class="stage-viewport">
+        <!-- Empty State -->
+        <div id="stageEmpty" class="stage-empty">
+          <div class="empty-icon-ring" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+          </div>
+          <h2>ลากไฟล์รูปภาพและวิดีโอมาวางที่นี่</h2>
+          <p>รองรับไฟล์รูปภาพ (JPG, PNG, WebP, GIF) และวิดีโอ (MP4, WebM, MOV) จากในเครื่อง ทำงานแบบออฟไลน์ 100%</p>
+          <div class="empty-actions">
+            <button id="btnPickFilesEmpty" type="button" class="btn btn-primary">เลือกไฟล์รูป / วิดีโอ</button>
+            <button id="btnPickFolderEmpty" type="button" class="btn btn-secondary">เลือกทั้งโฟลเดอร์</button>
+          </div>
+        </div>
+
+        <!-- Active Slide Layers -->
+        <div id="slideLayers" class="slide-layers" aria-live="polite">
+          <div id="slotA" class="slide-slot"></div>
+          <div id="slotB" class="slide-slot"></div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="stage-progress-track" aria-hidden="true">
+          <div id="stageProgress" class="stage-progress-fill"></div>
+        </div>
+
+        <!-- Floating Fullscreen HUD (Auto-hides) -->
+        <div id="theaterHud" class="theater-hud" role="toolbar" aria-label="ควบคุมการเล่นเต็มจอ">
+          <button id="hudPrev" type="button" class="btn btn-ghost btn-icon" title="ก่อนหน้า (ลูกศรซ้าย)" aria-label="ก่อนหน้า">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
+          </button>
+          <button id="hudPlayPause" type="button" class="btn btn-primary btn-icon" title="เล่น / หยุด (Space)" aria-label="เล่นหรือหยุด"></button>
+          <button id="hudNext" type="button" class="btn btn-ghost btn-icon" title="ถัดไป (ลูกศรขวา)" aria-label="ถัดไป">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+          </button>
+          <span id="hudIndex" class="hud-index">0 / 0</span>
+          <span class="hud-divider" aria-hidden="true"></span>
+          <button id="hudMute" type="button" class="btn btn-ghost btn-icon" title="เปิด/ปิดเสียงวิดีโอ (M)" aria-label="เปิดหรือปิดเสียงวิดีโอ"></button>
+          <button id="hudExit" type="button" class="btn btn-secondary" title="ออกจากโหมดเต็มจอ (Esc)">ออกจากเต็มจอ</button>
+        </div>
+      </div>
+
+      <!-- Preview Controls Bar -->
+      <div class="stage-controls">
+        <div class="controls-group">
+          <button id="btnPrev" type="button" class="btn btn-secondary btn-icon" title="ก่อนหน้า" aria-label="ก่อนหน้า" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
+          </button>
+          <button id="btnPlayPause" type="button" class="btn btn-primary btn-icon" title="เล่น / หยุด" aria-label="เล่นหรือหยุด" disabled></button>
+          <button id="btnNext" type="button" class="btn btn-secondary btn-icon" title="ถัดไป" aria-label="ถัดไป" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+          </button>
+        </div>
+
+        <div id="nowPlaying" class="now-playing">ยังไม่มีรายการในคิว</div>
+
+        <div class="controls-group">
+          <button id="btnMute" type="button" class="btn btn-secondary btn-icon" title="เปิด/ปิดเสียงวิดีโอ" aria-label="เปิดหรือปิดเสียงวิดีโอ"></button>
+          <button id="btnFullscreen" type="button" class="btn btn-secondary btn-icon" title="เล่นเต็มจอ (F)" aria-label="เล่นเต็มจอ" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="shortcuts-bar">
+        <span><span class="kbd">Space</span>เล่น / หยุด</span>
+        <span><span class="kbd">←</span><span class="kbd">→</span>สลับรายการ</span>
+        <span><span class="kbd">M</span>เปิด/ปิดเสียง</span>
+        <span><span class="kbd">F</span>เต็มจอ</span>
+        <span><span class="kbd">Esc</span>ออกจากเต็มจอ</span>
+      </div>
+    </section>
+
+    <!-- Right Column: Settings & Playlist -->
+    <aside class="sidebar">
+      <!-- Settings Card -->
+      <section class="card" aria-label="ตั้งค่าการแสดงผล">
+        <div class="card-header">
+          <h2 class="card-title">ตั้งค่าสไลด์โชว์</h2>
+        </div>
+        <div class="card-body">
+          <div class="settings-grid">
+            <div class="field">
+              <label for="inputDuration">เวลาแสดงรูปภาพ</label>
+              <div class="duration-wrap">
+                <input id="inputDuration" class="input-control" type="number" min="1" max="300" step="1" value="5">
+                <span class="duration-unit">วินาที</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="selectTransition">เอฟเฟกต์เปลี่ยนฉาก</label>
+              <select id="selectTransition" class="select-control">
+                <option value="fade" selected>จางสลับ (Fade)</option>
+                <option value="slide">เลื่อนข้าง (Slide)</option>
+                <option value="zoom">ซูมเบาๆ (Zoom)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="selectFit">การจัดวางภาพ/วิดีโอ</label>
+              <select id="selectFit" class="select-control">
+                <option value="contain" selected>พอดีจอ (เห็นครบ)</option>
+                <option value="cover">เต็มกรอบ (ครอปขอบ)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="btnToggleMuteSetting">เสียงของวิดีโอ</label>
+              <button id="btnToggleMuteSetting" type="button" class="toggle-btn" aria-pressed="true">
+                <span id="muteSettingLabel">ปิดเสียง (Mute)</span>
+                <span class="toggle-pill" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Playlist Card -->
+      <section class="card" aria-label="รายการรูปภาพและวิดีโอ">
+        <div class="card-header">
+          <h2 class="card-title">คิวการเล่น</h2>
+          <div class="playlist-toolbar-right">
+            <button id="btnSortName" type="button" class="btn btn-ghost" title="เรียงลำดับตามชื่อไฟล์" disabled>เรียงตามชื่อ</button>
+            <button id="btnClearAll" type="button" class="btn btn-danger-ghost" disabled>ล้างทั้งหมด</button>
+          </div>
+        </div>
+
+        <div class="playlist-toolbar">
+          <div class="playlist-toolbar-left">
+            <button id="btnAddFilesList" type="button" class="btn btn-secondary">+ เลือกไฟล์</button>
+            <button id="btnAddFolderList" type="button" class="btn btn-secondary">+ เลือกโฟลเดอร์</button>
+          </div>
+        </div>
+
+        <div id="playlistEmpty" class="playlist-empty">
+          ยังไม่มีไฟล์ในคิว กดเลือกไฟล์ เลือกโฟลเดอร์ หรือลากไฟล์มาวางได้เลย
+        </div>
+        <ul id="playlistList" class="playlist-list" hidden></ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="app-footer">
+    เครดิต: <a href="https://kt-tech4.github.io/portfolio/" target="_blank" rel="noopener">Kittiya A.</a>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Icons
+      const ICON_PLAY = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>';
+      const ICON_PAUSE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>';
+      const ICON_MUTED = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>';
+      const ICON_UNMUTED = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>';
+      const ICON_VIDEO_THUMB = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2"></rect></svg>';
+      const ICON_GRIP = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"></circle><circle cx="15" cy="6" r="1.6"></circle><circle cx="9" cy="12" r="1.6"></circle><circle cx="15" cy="12" r="1.6"></circle><circle cx="9" cy="18" r="1.6"></circle><circle cx="15" cy="18" r="1.6"></circle></svg>';
+      const ICON_UP = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>';
+      const ICON_DOWN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>';
+      const ICON_TRASH = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>';
+
+      // Supported extensions fallback (when browser leaves file.type empty)
+      const IMAGE_EXTS = /\.(jpe?g|png|gif|webp|bmp|svg|avif)$/i;
+      const VIDEO_EXTS = /\.(mp4|webm|ogg|mov|m4v)$/i;
+
+      // State
+      const state = {
+        items: [], // { id, name, type: 'image'|'video', url }
+        currentIndex: -1,
+        isPlaying: true,
+        isTheater: false,
+        durationSec: 5,
+        transition: 'fade', // fade | slide | zoom
+        fit: 'contain',     // contain | cover
+        muted: true,
+        activeSlot: 'A',
+        nextId: 1,
+        clearArmed: false
+      };
+
+      // Timers & animation refs
+      let imageTimerStart = 0;
+      let imageElapsedMs = 0;
+      let rafId = null;
+      let hudHideTimer = null;
+      let clearArmTimer = null;
+      let errorSkipTimer = null;
+      let dragSrcIndex = null;
+
+      // DOM elements
+      const fileInput = document.getElementById('fileInput');
+      const folderInput = document.getElementById('folderInput');
+      const stageViewport = document.getElementById('stageViewport');
+      const stageEmpty = document.getElementById('stageEmpty');
+      const slotA = document.getElementById('slotA');
+      const slotB = document.getElementById('slotB');
+      const stageProgress = document.getElementById('stageProgress');
+
+      const btnAddFilesTop = document.getElementById('btnAddFilesTop');
+      const btnStartShow = document.getElementById('btnStartShow');
+      const btnPickFilesEmpty = document.getElementById('btnPickFilesEmpty');
+      const btnPickFolderEmpty = document.getElementById('btnPickFolderEmpty');
+      const btnAddFilesList = document.getElementById('btnAddFilesList');
+      const btnAddFolderList = document.getElementById('btnAddFolderList');
+
+      const btnPrev = document.getElementById('btnPrev');
+      const btnPlayPause = document.getElementById('btnPlayPause');
+      const btnNext = document.getElementById('btnNext');
+      const btnMute = document.getElementById('btnMute');
+      const btnFullscreen = document.getElementById('btnFullscreen');
+      const nowPlaying = document.getElementById('nowPlaying');
+
+      const hudPrev = document.getElementById('hudPrev');
+      const hudPlayPause = document.getElementById('hudPlayPause');
+      const hudNext = document.getElementById('hudNext');
+      const hudIndex = document.getElementById('hudIndex');
+      const hudMute = document.getElementById('hudMute');
+      const hudExit = document.getElementById('hudExit');
+
+      const inputDuration = document.getElementById('inputDuration');
+      const selectTransition = document.getElementById('selectTransition');
+      const selectFit = document.getElementById('selectFit');
+      const btnToggleMuteSetting = document.getElementById('btnToggleMuteSetting');
+      const muteSettingLabel = document.getElementById('muteSettingLabel');
+
+      const btnSortName = document.getElementById('btnSortName');
+      const btnClearAll = document.getElementById('btnClearAll');
+      const playlistEmpty = document.getElementById('playlistEmpty');
+      const playlistList = document.getElementById('playlistList');
+
+      // Helpers
+      function detectMediaType(file) {
+        if (file.type && file.type.startsWith('image/')) return 'image';
+        if (file.type && file.type.startsWith('video/')) return 'video';
+        if (IMAGE_EXTS.test(file.name)) return 'image';
+        if (VIDEO_EXTS.test(file.name)) return 'video';
+        return null;
+      }
+
+      function naturalSort(a, b) {
+        return a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' });
+      }
+
+      function getActiveSlotEl() {
+        return state.activeSlot === 'A' ? slotA : slotB;
+      }
+
+      function getInactiveSlotEl() {
+        return state.activeSlot === 'A' ? slotB : slotA;
+      }
+
+      function getCurrentVideoEl() {
+        return getActiveSlotEl().querySelector('video');
+      }
+
+      function stopAllTimers() {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        if (errorSkipTimer !== null) {
+          clearTimeout(errorSkipTimer);
+          errorSkipTimer = null;
+        }
+      }
+
+      function resetClearArm() {
+        state.clearArmed = false;
+        if (clearArmTimer) {
+          clearTimeout(clearArmTimer);
+          clearArmTimer = null;
+        }
+        btnClearAll.textContent = 'ล้างทั้งหมด';
+      }
+
+      // Add files
+      function addFiles(fileList) {
+        if (!fileList || !fileList.length) return;
+        const incoming = [];
+        for (let i = 0; i < fileList.length; i++) {
+          const file = fileList[i];
+          const type = detectMediaType(file);
+          if (!type) continue;
+          incoming.push({
+            id: state.nextId++,
+            name: file.name,
+            type: type,
+            url: URL.createObjectURL(file)
+          });
+        }
+        if (!incoming.length) return;
+
+        // Sort incoming batch naturally so folder/multi-select keeps numbered order
+        incoming.sort(naturalSort);
+
+        const wasEmpty = state.items.length === 0;
+        state.items.push.apply(state.items, incoming);
+
+        if (wasEmpty) {
+          state.isPlaying = true;
+          showSlide(0, 'next', true);
+        } else {
+          renderControls();
+          renderPlaylist();
+        }
+      }
+
+      // Playback Engine
+      function clearSlotAnimations(el) {
+        el.classList.remove(
+          'anim-fade-in', 'anim-fade-out',
+          'anim-slide-in-next', 'anim-slide-out-next',
+          'anim-slide-in-prev', 'anim-slide-out-prev',
+          'anim-zoom-in', 'anim-zoom-out',
+          'exiting'
+        );
+      }
+
+      function stopVideoInSlot(el) {
+        const vid = el.querySelector('video');
+        if (vid) {
+          vid.onended = null;
+          vid.onerror = null;
+          vid.pause();
+          vid.removeAttribute('src');
+          vid.load();
+        }
+      }
+
+      function showSlide(index, direction, immediate) {
+        stopAllTimers();
+        imageElapsedMs = 0;
+        stageProgress.style.width = '0%';
+
+        if (state.items.length === 0) {
+          state.currentIndex = -1;
+          stopVideoInSlot(slotA);
+          stopVideoInSlot(slotB);
+          slotA.innerHTML = '';
+          slotB.innerHTML = '';
+          slotA.className = 'slide-slot';
+          slotB.className = 'slide-slot';
+          stageEmpty.hidden = false;
+          renderControls();
+          renderPlaylist();
+          return;
+        }
+
+        const total = state.items.length;
+        const safeIndex = ((index % total) + total) % total;
+        state.currentIndex = safeIndex;
+        const item = state.items[safeIndex];
+        stageEmpty.hidden = true;
+
+        const outgoing = getActiveSlotEl();
+        const incoming = immediate ? outgoing : getInactiveSlotEl();
+
+        if (!immediate) {
+          state.activeSlot = state.activeSlot === 'A' ? 'B' : 'A';
+        }
+
+        // Prepare incoming slot
+        stopVideoInSlot(incoming);
+        clearSlotAnimations(incoming);
+        incoming.innerHTML = '';
+
+        if (item.type === 'image') {
+          const img = document.createElement('img');
+          img.src = item.url;
+          img.alt = item.name;
+          img.onerror = function () {
+            renderSlotError(incoming, item.name);
+            scheduleErrorSkip();
+          };
+          incoming.appendChild(img);
+        } else {
+          const video = document.createElement('video');
+          video.src = item.url;
+          video.playsInline = true;
+          video.muted = state.muted;
+          video.preload = 'auto';
+          video.onended = function () {
+            if (state.items.length === 1) {
+              if (state.isPlaying) {
+                video.currentTime = 0;
+                safePlayVideo(video);
+              }
+            } else if (state.isPlaying) {
+              goNext();
+            }
+          };
+          video.onerror = function () {
+            renderSlotError(incoming, item.name);
+            scheduleErrorSkip();
+          };
+          incoming.appendChild(video);
+          if (state.isPlaying) {
+            safePlayVideo(video);
+          }
+        }
+
+        // Apply transition
+        if (immediate) {
+          clearSlotAnimations(outgoing);
+          incoming.classList.add('active');
+        } else {
+          clearSlotAnimations(outgoing);
+          outgoing.classList.remove('active');
+          outgoing.classList.add('exiting');
+          incoming.classList.add('active');
+
+          if (state.transition === 'fade') {
+            incoming.classList.add('anim-fade-in');
+            outgoing.classList.add('anim-fade-out');
+          } else if (state.transition === 'slide') {
+            if (direction === 'prev') {
+              incoming.classList.add('anim-slide-in-prev');
+              outgoing.classList.add('anim-slide-out-prev');
+            } else {
+              incoming.classList.add('anim-slide-in-next');
+              outgoing.classList.add('anim-slide-out-next');
+            }
+          } else if (state.transition === 'zoom') {
+            incoming.classList.add('anim-zoom-in');
+            outgoing.classList.add('anim-zoom-out');
+          }
+
+          // Clean up outgoing video after transition finishes
+          const prevSlot = outgoing;
+          setTimeout(function () {
+            if (!prevSlot.classList.contains('active')) {
+              stopVideoInSlot(prevSlot);
+              prevSlot.innerHTML = '';
+              clearSlotAnimations(prevSlot);
+            }
+          }, 800);
+        }
+
+        renderControls();
+        renderPlaylist();
+        startProgressLoop();
+      }
+
+      function renderSlotError(slotEl, filename) {
+        slotEl.innerHTML =
+          '<div class="stage-error-box">' +
+            '<strong>ไม่สามารถเปิดไฟล์นี้ได้</strong>' +
+            '<p></p>' +
+          '</div>';
+        slotEl.querySelector('p').textContent = filename + ' (กำลังข้ามไปรายการถัดไปอัตโนมัติ)';
+      }
+
+      function scheduleErrorSkip() {
+        if (errorSkipTimer) clearTimeout(errorSkipTimer);
+        if (!state.isPlaying || state.items.length <= 1) return;
+        errorSkipTimer = setTimeout(function () {
+          goNext();
+        }, 3000);
+      }
+
+      function safePlayVideo(video) {
+        const p = video.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(function () {
+            // Browser blocked unmuted autoplay; fallback to muted so event loop continues
+            video.muted = true;
+            state.muted = true;
+            renderMuteUI();
+            video.play().catch(function () {});
+          });
+        }
+      }
+
+      function startProgressLoop() {
+        stopAllTimers();
+        if (state.currentIndex < 0 || !state.items[state.currentIndex]) return;
+
+        const item = state.items[state.currentIndex];
+        if (item.type === 'image') {
+          imageTimerStart = performance.now() - imageElapsedMs;
+          const tickImage = function (now) {
+            if (!state.isPlaying) return;
+            const totalMs = Math.max(1, state.durationSec) * 1000;
+            imageElapsedMs = now - imageTimerStart;
+            const pct = Math.min(100, (imageElapsedMs / totalMs) * 100);
+            stageProgress.style.width = pct + '%';
+
+            if (imageElapsedMs >= totalMs) {
+              if (state.items.length > 1) {
+                goNext();
+              } else {
+                // Single image: restart progress cleanly
+                imageElapsedMs = 0;
+                imageTimerStart = performance.now();
+                rafId = requestAnimationFrame(tickImage);
+              }
+              return;
+            }
+            rafId = requestAnimationFrame(tickImage);
+          };
+          if (state.isPlaying) {
+            rafId = requestAnimationFrame(tickImage);
+          }
+        } else {
+          const tickVideo = function () {
+            const vid = getCurrentVideoEl();
+            if (!vid) return;
+            if (vid.duration && isFinite(vid.duration) && vid.duration > 0) {
+              const pct = Math.min(100, (vid.currentTime / vid.duration) * 100);
+              stageProgress.style.width = pct + '%';
+            }
+            if (state.isPlaying) {
+              rafId = requestAnimationFrame(tickVideo);
+            }
+          };
+          if (state.isPlaying) {
+            rafId = requestAnimationFrame(tickVideo);
+          }
+        }
+      }
+
+      function togglePlayPause() {
+        if (state.items.length === 0) return;
+        state.isPlaying = !state.isPlaying;
+        const vid = getCurrentVideoEl();
+
+        if (state.isPlaying) {
+          if (vid) safePlayVideo(vid);
+          startProgressLoop();
+        } else {
+          stopAllTimers();
+          if (vid) vid.pause();
+        }
+        renderControls();
+      }
+
+      function goNext() {
+        if (state.items.length === 0) return;
+        showSlide(state.currentIndex + 1, 'next', false);
+      }
+
+      function goPrev() {
+        if (state.items.length === 0) return;
+        showSlide(state.currentIndex - 1, 'prev', false);
+      }
+
+      function toggleMute() {
+        state.muted = !state.muted;
+        const vid = getCurrentVideoEl();
+        if (vid) vid.muted = state.muted;
+        renderMuteUI();
+      }
+
+      // Fullscreen / Theater Mode
+      function enterTheater() {
+        if (state.items.length === 0) return;
+        state.isTheater = true;
+        stageViewport.classList.add('is-theater');
+        showHudTemporarily();
+
+        try {
+          if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(function () {});
+          }
+        } catch (_) {}
+
+        if (!state.isPlaying) {
+          togglePlayPause();
+        }
+      }
+
+      function exitTheater() {
+        state.isTheater = false;
+        stageViewport.classList.remove('is-theater', 'hide-ui');
+        if (hudHideTimer) {
+          clearTimeout(hudHideTimer);
+          hudHideTimer = null;
+        }
+        try {
+          if (document.fullscreenElement && document.exitFullscreen) {
+            document.exitFullscreen().catch(function () {});
+          }
+        } catch (_) {}
+      }
+
+      function showHudTemporarily() {
+        if (!state.isTheater) return;
+        stageViewport.classList.remove('hide-ui');
+        if (hudHideTimer) clearTimeout(hudHideTimer);
+        hudHideTimer = setTimeout(function () {
+          if (state.isTheater) {
+            stageViewport.classList.add('hide-ui');
+          }
+        }, 2500);
+      }
+
+      // Playlist Operations
+      function removeItem(idx) {
+        if (idx < 0 || idx >= state.items.length) return;
+        const removed = state.items.splice(idx, 1)[0];
+        if (removed && removed.url) {
+          URL.revokeObjectURL(removed.url);
+        }
+
+        if (state.items.length === 0) {
+          if (state.isTheater) exitTheater();
+          showSlide(-1, 'next', true);
+          return;
+        }
+
+        if (idx === state.currentIndex) {
+          const nextIdx = idx >= state.items.length ? 0 : idx;
+          showSlide(nextIdx, 'next', true);
+        } else if (idx < state.currentIndex) {
+          state.currentIndex -= 1;
+          renderControls();
+          renderPlaylist();
+        } else {
+          renderControls();
+          renderPlaylist();
+        }
+      }
+
+      function moveItem(fromIdx, toIdx) {
+        if (fromIdx === toIdx || toIdx < 0 || toIdx >= state.items.length) return;
+        const activeId = state.items[state.currentIndex] ? state.items[state.currentIndex].id : null;
+        const moved = state.items.splice(fromIdx, 1)[0];
+        state.items.splice(toIdx, 0, moved);
+
+        if (activeId !== null) {
+          state.currentIndex = state.items.findIndex(function (it) { return it.id === activeId; });
+        }
+        renderControls();
+        renderPlaylist();
+      }
+
+      function sortPlaylistByName() {
+        if (state.items.length < 2) return;
+        const activeId = state.items[state.currentIndex] ? state.items[state.currentIndex].id : null;
+        state.items.sort(naturalSort);
+        if (activeId !== null) {
+          state.currentIndex = state.items.findIndex(function (it) { return it.id === activeId; });
+        }
+        renderControls();
+        renderPlaylist();
+      }
+
+      function clearAllItems() {
+        if (state.items.length === 0) return;
+        if (!state.clearArmed) {
+          state.clearArmed = true;
+          btnClearAll.textContent = 'ยืนยันล้างทั้งหมด?';
+          clearArmTimer = setTimeout(resetClearArm, 3500);
+          return;
+        }
+        resetClearArm();
+        if (state.isTheater) exitTheater();
+        state.items.forEach(function (it) {
+          if (it.url) URL.revokeObjectURL(it.url);
+        });
+        state.items = [];
+        showSlide(-1, 'next', true);
+      }
+
+      // Rendering UI
+      function renderMuteUI() {
+        const icon = state.muted ? ICON_MUTED : ICON_UNMUTED;
+        btnMute.innerHTML = icon;
+        hudMute.innerHTML = icon;
+        btnToggleMuteSetting.setAttribute('aria-pressed', state.muted ? 'true' : 'false');
+        muteSettingLabel.textContent = state.muted ? 'ปิดเสียง (Mute)' : 'เปิดเสียงปกติ';
+      }
+
+      function renderControls() {
+        const hasItems = state.items.length > 0;
+        const total = state.items.length;
+        const pos = hasItems ? state.currentIndex + 1 : 0;
+
+        btnStartShow.disabled = !hasItems;
+        btnPrev.disabled = !hasItems;
+        btnPlayPause.disabled = !hasItems;
+        btnNext.disabled = !hasItems;
+        btnFullscreen.disabled = !hasItems;
+        btnSortName.disabled = total < 2;
+        btnClearAll.disabled = !hasItems;
+
+        const playIcon = state.isPlaying ? ICON_PAUSE : ICON_PLAY;
+        btnPlayPause.innerHTML = playIcon;
+        hudPlayPause.innerHTML = playIcon;
+        hudIndex.textContent = pos + ' / ' + total;
+
+        if (!hasItems) {
+          nowPlaying.textContent = 'ยังไม่มีรายการในคิว';
+        } else {
+          const cur = state.items[state.currentIndex];
+          nowPlaying.innerHTML = '';
+          const idxSpan = document.createElement('strong');
+          idxSpan.textContent = pos + '/' + total;
+          nowPlaying.appendChild(idxSpan);
+          nowPlaying.appendChild(document.createTextNode(cur ? cur.name : ''));
+        }
+      }
+
+      function renderPlaylist() {
+        const hasItems = state.items.length > 0;
+        playlistEmpty.hidden = hasItems;
+        playlistList.hidden = !hasItems;
+        if (!hasItems) {
+          playlistList.innerHTML = '';
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        state.items.forEach(function (item, idx) {
+          const li = document.createElement('li');
+          li.className = 'playlist-item' + (idx === state.currentIndex ? ' is-active' : '');
+          li.draggable = true;
+          li.dataset.index = String(idx);
+
+          // Drag handle
+          const grip = document.createElement('span');
+          grip.className = 'drag-handle';
+          grip.innerHTML = ICON_GRIP;
+          grip.title = 'ลากเพื่อจัดลำดับ';
+          li.appendChild(grip);
+
+          // Thumb
+          const thumb = document.createElement('div');
+          thumb.className = 'item-thumb';
+          if (item.type === 'image') {
+            const img = document.createElement('img');
+            img.src = item.url;
+            img.alt = '';
+            img.loading = 'lazy';
+            thumb.appendChild(img);
+          } else {
+            thumb.innerHTML = ICON_VIDEO_THUMB;
+          }
+          li.appendChild(thumb);
+
+          // Info
+          const info = document.createElement('div');
+          info.className = 'item-info';
+
+          const nameEl = document.createElement('div');
+          nameEl.className = 'item-name';
+          nameEl.textContent = item.name;
+          nameEl.title = item.name;
+          info.appendChild(nameEl);
+
+          const metaEl = document.createElement('div');
+          metaEl.className = 'item-meta';
+          metaEl.textContent = (idx + 1) + '. ' + (item.type === 'video' ? 'วิดีโอ (เล่นจนจบ)' : 'รูปภาพ (' + state.durationSec + ' วิ)');
+          info.appendChild(metaEl);
+
+          li.appendChild(info);
+
+          // Actions
+          const actions = document.createElement('div');
+          actions.className = 'item-actions';
+
+          const upBtn = document.createElement('button');
+          upBtn.type = 'button';
+          upBtn.className = 'btn btn-ghost btn-icon-sm';
+          upBtn.innerHTML = ICON_UP;
+          upBtn.title = 'เลื่อนขึ้น';
+          upBtn.disabled = idx === 0;
+          upBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            moveItem(idx, idx - 1);
+          });
+
+          const downBtn = document.createElement('button');
+          downBtn.type = 'button';
+          downBtn.className = 'btn btn-ghost btn-icon-sm';
+          downBtn.innerHTML = ICON_DOWN;
+          downBtn.title = 'เลื่อนลง';
+          downBtn.disabled = idx === state.items.length - 1;
+          downBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            moveItem(idx, idx + 1);
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn-danger-ghost btn-icon-sm';
+          delBtn.innerHTML = ICON_TRASH;
+          delBtn.title = 'ลบรายการ';
+          delBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            removeItem(idx);
+          });
+
+          actions.appendChild(upBtn);
+          actions.appendChild(downBtn);
+          actions.appendChild(delBtn);
+          li.appendChild(actions);
+
+          // Click to jump
+          li.addEventListener('click', function () {
+            showSlide(idx, idx > state.currentIndex ? 'next' : 'prev', false);
+          });
+
+          // Drag reorder events
+          li.addEventListener('dragstart', function (e) {
+            dragSrcIndex = idx;
+            li.classList.add('dragging');
+            if (e.dataTransfer) {
+              e.dataTransfer.effectAllowed = 'move';
+              e.dataTransfer.setData('text/plain', String(idx));
+            }
+          });
+          li.addEventListener('dragend', function () {
+            dragSrcIndex = null;
+            li.classList.remove('dragging');
+            playlistList.querySelectorAll('.drag-target').forEach(function (el) {
+              el.classList.remove('drag-target');
+            });
+          });
+          li.addEventListener('dragover', function (e) {
+            if (dragSrcIndex === null || dragSrcIndex === idx) return;
+            e.preventDefault();
+            li.classList.add('drag-target');
+          });
+          li.addEventListener('dragleave', function () {
+            li.classList.remove('drag-target');
+          });
+          li.addEventListener('drop', function (e) {
+            if (dragSrcIndex === null) return;
+            e.preventDefault();
+            e.stopPropagation();
+            li.classList.remove('drag-target');
+            moveItem(dragSrcIndex, idx);
+            dragSrcIndex = null;
+          });
+
+          frag.appendChild(li);
+        });
+
+        playlistList.innerHTML = '';
+        playlistList.appendChild(frag);
+      }
+
+      // Event Bindings
+      function openFilePicker() {
+        fileInput.value = '';
+        fileInput.click();
+      }
+
+      function openFolderPicker() {
+        folderInput.value = '';
+        folderInput.click();
+      }
+
+      fileInput.addEventListener('change', function (e) {
+        addFiles(e.target.files);
+      });
+
+      folderInput.addEventListener('change', function (e) {
+        addFiles(e.target.files);
+      });
+
+      btnAddFilesTop.addEventListener('click', openFilePicker);
+      btnPickFilesEmpty.addEventListener('click', openFilePicker);
+      btnAddFilesList.addEventListener('click', openFilePicker);
+      btnPickFolderEmpty.addEventListener('click', openFolderPicker);
+      btnAddFolderList.addEventListener('click', openFolderPicker);
+
+      btnStartShow.addEventListener('click', enterTheater);
+      btnFullscreen.addEventListener('click', enterTheater);
+      hudExit.addEventListener('click', exitTheater);
+
+      btnPlayPause.addEventListener('click', togglePlayPause);
+      hudPlayPause.addEventListener('click', togglePlayPause);
+      btnNext.addEventListener('click', goNext);
+      hudNext.addEventListener('click', goNext);
+      btnPrev.addEventListener('click', goPrev);
+      hudPrev.addEventListener('click', goPrev);
+
+      btnMute.addEventListener('click', toggleMute);
+      hudMute.addEventListener('click', toggleMute);
+      btnToggleMuteSetting.addEventListener('click', toggleMute);
+
+      btnSortName.addEventListener('click', sortPlaylistByName);
+      btnClearAll.addEventListener('click', clearAllItems);
+
+      // Settings listeners
+      inputDuration.addEventListener('change', function () {
+        let val = parseInt(inputDuration.value, 10);
+        if (!isFinite(val) || val < 1) val = 1;
+        if (val > 300) val = 300;
+        inputDuration.value = String(val);
+        state.durationSec = val;
+        renderPlaylist();
+      });
+
+      selectTransition.addEventListener('change', function () {
+        state.transition = selectTransition.value;
+      });
+
+      selectFit.addEventListener('change', function () {
+        state.fit = selectFit.value;
+        stageViewport.classList.toggle('fit-cover', state.fit === 'cover');
+      });
+
+      // Theater mouse/touch HUD reveal
+      stageViewport.addEventListener('mousemove', showHudTemporarily);
+      stageViewport.addEventListener('touchstart', showHudTemporarily, { passive: true });
+
+      // Sync exit if user presses browser Escape from native Fullscreen
+      document.addEventListener('fullscreenchange', function () {
+        if (!document.fullscreenElement && state.isTheater) {
+          exitTheater();
+        }
+      });
+
+      // Window Drag & Drop for local files
+      let windowDragDepth = 0;
+      window.addEventListener('dragenter', function (e) {
+        if (dragSrcIndex !== null) return;
+        if (e.dataTransfer && Array.from(e.dataTransfer.types || []).indexOf('Files') !== -1) {
+          e.preventDefault();
+          windowDragDepth++;
+          stageViewport.classList.add('drag-over');
+        }
+      });
+      window.addEventListener('dragover', function (e) {
+        if (dragSrcIndex !== null) return;
+        if (e.dataTransfer && Array.from(e.dataTransfer.types || []).indexOf('Files') !== -1) {
+          e.preventDefault();
+        }
+      });
+      window.addEventListener('dragleave', function (e) {
+        if (dragSrcIndex !== null) return;
+        if (e.dataTransfer && Array.from(e.dataTransfer.types || []).indexOf('Files') !== -1) {
+          windowDragDepth = Math.max(0, windowDragDepth - 1);
+          if (windowDragDepth === 0) {
+            stageViewport.classList.remove('drag-over');
+          }
+        }
+      });
+      window.addEventListener('drop', function (e) {
+        if (dragSrcIndex !== null) return;
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+          e.preventDefault();
+          windowDragDepth = 0;
+          stageViewport.classList.remove('drag-over');
+          addFiles(e.dataTransfer.files);
+        }
+      });
+
+      // Keyboard Shortcuts
+      document.addEventListener('keydown', function (e) {
+        const tag = document.activeElement ? document.activeElement.tagName : '';
+        if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+
+        if (e.key === ' ' || e.code === 'Space') {
+          if (state.items.length > 0) {
+            e.preventDefault();
+            togglePlayPause();
+            showHudTemporarily();
+          }
+        } else if (e.key === 'ArrowRight') {
+          if (state.items.length > 0) {
+            e.preventDefault();
+            goNext();
+            showHudTemporarily();
+          }
+        } else if (e.key === 'ArrowLeft') {
+          if (state.items.length > 0) {
+            e.preventDefault();
+            goPrev();
+            showHudTemporarily();
+          }
+        } else if (e.key === 'm' || e.key === 'M') {
+          toggleMute();
+          showHudTemporarily();
+        } else if (e.key === 'f' || e.key === 'F') {
+          if (state.items.length > 0) {
+            e.preventDefault();
+            if (state.isTheater) exitTheater();
+            else enterTheater();
+          }
+        } else if (e.key === 'Escape' && state.isTheater) {
+          e.preventDefault();
+          exitTheater();
+        }
+      });
+
+      // Initial render
+      renderMuteUI();
+      renderControls();
+      renderPlaylist();
+    })();
+  </script>
+</body>
+</html>
