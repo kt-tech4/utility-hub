@@ -6,24 +6,24 @@
   <title>สตูดิโอทำภาพสกู๊ปข่าว</title>
   <style>
     :root {
-      --bg: #f1f5f9;
-      --stage-bg: #e2e8f0;
+      --bg: #f3effb;
+      --stage-bg: #e7dff7;
       --surface: #ffffff;
-      --surface-alt: #f8fafc;
-      --border: #cbd5e1;
-      --border-soft: #e2e8f0;
-      --ink: #0f172a;
-      --muted: #64748b;
-      --brand: #4f46e5;
-      --brand-hover: #4338ca;
-      --brand-soft: #eef2ff;
+      --surface-alt: #f8f5ff;
+      --border: #d4c4f4;
+      --border-soft: #e7def9;
+      --ink: #1e1136;
+      --muted: #6b5b8a;
+      --brand: #7c3aed;
+      --brand-hover: #6d28d9;
+      --brand-soft: #f3e8ff;
       --brand-ink: #ffffff;
       --danger: #dc2626;
       --danger-soft: #fef2f2;
       --radius: 12px;
       --radius-sm: 8px;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.16);
+      --shadow: 0 2px 6px rgba(91, 33, 182, 0.08), 0 1px 2px rgba(91, 33, 182, 0.05);
+      --shadow-lg: 0 18px 40px rgba(59, 7, 100, 0.22);
       --space-1: 4px;
       --space-2: 8px;
       --space-3: 12px;
@@ -49,11 +49,13 @@
 
     /* Header */
     .app-header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border-soft);
+      background: linear-gradient(90deg, #2e1065 0%, #4c1d95 55%, #6d28d9 100%);
+      border-bottom: 1px solid rgba(196, 181, 253, 0.25);
+      color: #ffffff;
       position: sticky;
       top: 0;
       z-index: 40;
+      box-shadow: 0 4px 16px rgba(46, 16, 101, 0.22);
     }
 
     .header-inner {
@@ -74,14 +76,15 @@
     }
 
     .brand-icon {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      background: linear-gradient(135deg, #38bdf8, #a855f7, #ec4899);
       color: #fff;
       display: grid;
       place-items: center;
       flex-shrink: 0;
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.55);
     }
 
     .brand-title {
@@ -90,12 +93,13 @@
       font-weight: 700;
       letter-spacing: -0.01em;
       line-height: 1.2;
+      color: #ffffff;
     }
 
     .brand-sub {
       margin: 0;
       font-size: 12px;
-      color: var(--muted);
+      color: #ddd6fe;
     }
 
     /* Aspect Ratio Switcher */
@@ -103,8 +107,8 @@
       display: inline-flex;
       align-items: center;
       gap: var(--space-1);
-      background: var(--surface-alt);
-      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       padding: 4px;
       border-radius: 10px;
     }
@@ -117,7 +121,7 @@
       border: 1px solid transparent;
       border-radius: 7px;
       background: transparent;
-      color: var(--muted);
+      color: #ede9fe;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -126,19 +130,19 @@
     }
 
     .ratio-btn:hover {
-      color: var(--ink);
-      background: rgba(15, 23, 42, 0.04);
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.14);
     }
 
     .ratio-btn.active {
-      background: var(--surface);
-      color: var(--brand);
-      border-color: var(--border-soft);
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+      background: #ffffff;
+      color: #5b21b6;
+      border-color: #ffffff;
+      box-shadow: 0 2px 6px rgba(46, 16, 101, 0.25);
     }
 
     .ratio-btn:focus-visible {
-      outline: 2px solid var(--brand);
+      outline: 2px solid #c4b5fd;
       outline-offset: 2px;
     }
 
@@ -430,6 +434,33 @@
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
     }
 
+    .frame-hud {
+      border-radius: 12px;
+      border: 2.5px solid transparent;
+      background:
+        linear-gradient(#0f172a, #0f172a) padding-box,
+        linear-gradient(135deg, var(--theme-accent, #22d3ee), var(--theme-accent-2, #a855f7), var(--theme-accent-3, #ec4899)) border-box;
+      box-shadow:
+        0 0 18px var(--theme-glow, rgba(56, 189, 248, 0.65)),
+        0 12px 28px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Hi-Tech Decorative Overlay Layer */
+    .deco-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 31;
+      pointer-events: none;
+      overflow: hidden;
+      mix-blend-mode: screen;
+    }
+
+    .deco-layer svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
     /* Active Selection Indicator on Sub-Layer */
     .sub-layer.selected::before {
       content: "";
@@ -473,7 +504,22 @@
       flex-direction: column;
       justify-content: flex-end;
       gap: 6px;
-      transition: background 0.2s ease, min-height 0.2s ease;
+      transition: min-height 0.2s ease;
+    }
+
+    .text-overlay-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.9) 46%, rgba(0, 0, 0, 0.3) 76%, rgba(0, 0, 0, 0) 100%);
+      mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.9) 46%, rgba(0, 0, 0, 0.3) 76%, rgba(0, 0, 0, 0) 100%);
+      transition: background 0.2s ease, opacity 0.2s ease;
+    }
+
+    .text-inner {
+      position: relative;
+      z-index: 1;
     }
 
     .artboard.ratio-9-16 .text-overlay {
@@ -489,7 +535,8 @@
       font-weight: 800;
       line-height: 1.25;
       word-break: break-word;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      white-space: pre-wrap;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.42);
     }
 
     .scoop-caption {
@@ -497,15 +544,17 @@
       font-weight: 400;
       line-height: 1.45;
       word-break: break-word;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+      white-space: pre-wrap;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
     }
 
     .scoop-credit {
       margin: 4px 0 0;
       font-weight: 500;
-      line-height: 1.3;
+      line-height: 1.35;
       opacity: 0.92;
       word-break: break-word;
+      white-space: pre-wrap;
     }
 
     /* Text Layout Styles */
@@ -586,6 +635,28 @@
       padding-top: 8px;
       margin-top: 8px;
       border-top: 1px solid rgba(255, 255, 255, 0.28);
+      letter-spacing: 0.02em;
+    }
+
+    .text-style-cyber {
+      align-items: flex-start;
+      text-align: left;
+    }
+    .text-style-cyber .text-inner {
+      width: 100%;
+    }
+    .text-style-cyber .scoop-headline {
+      padding-left: 14px;
+      border-left: 5px solid var(--theme-accent, #22d3ee);
+      filter: drop-shadow(0 0 8px var(--theme-glow, rgba(34, 211, 238, 0.45)));
+    }
+    .text-style-cyber .scoop-caption {
+      margin-top: 8px;
+    }
+    .text-style-cyber .scoop-credit {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.26);
       letter-spacing: 0.02em;
     }
 
@@ -693,12 +764,16 @@
       min-height: 72px;
     }
 
+    .textarea-sm {
+      min-height: 44px;
+    }
+
     .input:focus,
     .textarea:focus,
     .select:focus {
       outline: none;
       border-color: var(--brand);
-      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.18);
     }
 
     input[type="range"] {
@@ -1009,6 +1084,21 @@
       white-space: nowrap;
       border: 0;
     }
+
+    /* Footer Credit */
+    .app-footer {
+      border-top: 1px solid var(--border-soft);
+      background: linear-gradient(90deg, #faf7ff 0%, #f3e8ff 50%, #faf7ff 100%);
+      padding: var(--space-3) var(--space-4);
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .app-footer strong {
+      color: #5b21b6;
+      font-weight: 700;
+    }
   </style>
 </head>
 <body>
@@ -1074,8 +1164,12 @@
           <!-- Sub-Image Inset Layers (Layers 1, 2, 3) rendered dynamically -->
           <div id="subLayersContainer"></div>
 
+          <!-- Hi-Tech Decorative Ornaments Layer -->
+          <div id="decoLayer" class="deco-layer" aria-hidden="true"></div>
+
           <!-- Bottom Gradient Text Area -->
-          <div id="textOverlay" class="text-overlay text-style-editorial empty-text">
+          <div id="textOverlay" class="text-overlay text-style-cyber empty-text">
+            <div id="textOverlayBg" class="text-overlay-bg"></div>
             <div class="text-inner">
               <h2 id="previewHeadline" class="scoop-headline"></h2>
               <p id="previewCaption" class="scoop-caption"></p>
@@ -1192,7 +1286,7 @@
 
         <div class="field-group">
           <label for="creditInput" class="section-label" style="margin:0;">เครดิต (Credit)</label>
-          <input type="text" id="creditInput" class="input" placeholder="เช่น ภาพ/ข้อมูล: สำนักข่าว...">
+          <textarea id="creditInput" class="textarea textarea-sm" rows="1" placeholder="เช่น ภาพ/ข้อมูล: สำนักข่าว..."></textarea>
         </div>
 
         <div class="divider"></div>
@@ -1279,6 +1373,13 @@
         <div class="divider"></div>
 
         <div class="field-group">
+          <span class="section-label" style="margin:0;">ของตกแต่งไฮเทคบนภาพ</span>
+          <div id="decoStyleGrid" class="option-grid"></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field-group">
           <div class="field-row">
             <label for="gradHeightRange" class="section-label" style="margin:0;">ความสูงแถบ Gradient โปร่งแสง</label>
             <span id="gradHeightVal" class="field-val">48%</span>
@@ -1297,11 +1398,16 @@
     </aside>
   </main>
 
+  <footer class="app-footer">
+    <span>© <strong>Kittiya A</strong></span>
+  </footer>
+
   <script>
     (function () {
       'use strict';
 
       const FRAME_STYLES = [
+        { id: 'hud', name: 'ไฮเทค HUD สีผสม' },
         { id: 'modern', name: 'ขอบมนทันสมัย' },
         { id: 'polaroid', name: 'โพลารอยด์ข่าว' },
         { id: 'neon', name: 'ขอบนีออนไฮเทค' },
@@ -1311,6 +1417,7 @@
       ];
 
       const TEXT_STYLES = [
+        { id: 'cyber', name: 'ไซเบอร์เรืองแสง' },
         { id: 'editorial', name: 'แถบข้างข่าวด่วน' },
         { id: 'hitech', name: 'เส้นบนไฮเทค' },
         { id: 'centered', name: 'กึ่งกลางเด่นชัด' },
@@ -1318,77 +1425,148 @@
         { id: 'minimal', name: 'มินิมอลนิตยสาร' }
       ];
 
+      const DECO_STYLES = [
+        { id: 'circuit-hud', name: 'วงจรไซเบอร์ + กรอบมุม' },
+        { id: 'radar-hud', name: 'เรดาร์ไฮเทค + กรอบมุม' },
+        { id: 'full-hitech', name: 'จัดเต็มไฮเทค' },
+        { id: 'hud-corners', name: 'กรอบมุม HUD' },
+        { id: 'none', name: 'ไม่มีของตกแต่ง' }
+      ];
+
       const THEMES = [
+        {
+          id: 'cyber-cyan-purple',
+          name: 'ไซเบอร์ฟ้า-ม่วง',
+          accent: '#22d3ee',
+          accent2: '#6366f1',
+          accent3: '#a855f7',
+          glow: 'rgba(34, 211, 238, 0.85)',
+          multiGradient: 'linear-gradient(100deg, #0284c7 0%, #2563eb 38%, #6d28d9 74%, #9333ea 100%)',
+          defaultDeco: 'circuit-hud',
+          swatch: 'linear-gradient(135deg, #06b6d4, #2563eb, #9333ea)'
+        },
+        {
+          id: 'neon-galaxy',
+          name: 'นีออนน้ำเงิน-ชมพูม่วง',
+          accent: '#38bdf8',
+          accent2: '#a855f7',
+          accent3: '#ec4899',
+          glow: 'rgba(168, 85, 247, 0.88)',
+          multiGradient: 'linear-gradient(105deg, #0f172a 0%, #312e81 35%, #6d28d9 72%, #c026d3 100%)',
+          defaultDeco: 'radar-hud',
+          swatch: 'linear-gradient(135deg, #1e1b4b, #7c3aed, #ec4899)'
+        },
+        {
+          id: 'aurora-tech',
+          name: 'ออโรร่าไซเบอร์',
+          accent: '#2dd4bf',
+          accent2: '#38bdf8',
+          accent3: '#a855f7',
+          glow: 'rgba(45, 212, 191, 0.85)',
+          multiGradient: 'linear-gradient(100deg, #0f766e 0%, #0284c7 45%, #5b21b6 82%, #7e22ce 100%)',
+          defaultDeco: 'full-hitech',
+          swatch: 'linear-gradient(135deg, #14b8a6, #0ea5e9, #8b5cf6)'
+        },
+        {
+          id: 'prism-pop',
+          name: 'สเปกตรัมสีสด',
+          accent: '#f472b6',
+          accent2: '#a855f7',
+          accent3: '#22d3ee',
+          glow: 'rgba(244, 114, 182, 0.88)',
+          multiGradient: 'linear-gradient(100deg, #be185d 0%, #7e22ce 48%, #2563eb 82%, #0891b2 100%)',
+          defaultDeco: 'circuit-hud',
+          swatch: 'linear-gradient(135deg, #ec4899, #8b5cf6, #06b6d4)'
+        },
+        {
+          id: 'sunset-cyber',
+          name: 'ซันเซ็ตนีออน',
+          accent: '#fb923c',
+          accent2: '#ec4899',
+          accent3: '#8b5cf6',
+          glow: 'rgba(236, 72, 153, 0.85)',
+          multiGradient: 'linear-gradient(105deg, #9a3412 0%, #be185d 45%, #6b21a8 85%, #3b0764 100%)',
+          defaultDeco: 'radar-hud',
+          swatch: 'linear-gradient(135deg, #f97316, #ec4899, #7c3aed)'
+        },
         {
           id: 'purple-tech',
           name: 'ม่วงไฮเทค',
           accent: '#a855f7',
+          accent2: '#c084fc',
+          accent3: '#38bdf8',
           glow: 'rgba(168, 85, 247, 0.85)',
-          rgbBottom: [28, 12, 58],
-          rgbMid: [67, 20, 122],
+          multiGradient: 'linear-gradient(to top, #1c0c3a 0%, #43147a 65%, #6d28d9 100%)',
           swatch: 'linear-gradient(135deg, #2e1065, #a855f7)'
         },
         {
           id: 'blue-tech',
           name: 'น้ำเงินเทคโนโลยี',
           accent: '#38bdf8',
+          accent2: '#60a5fa',
+          accent3: '#818cf8',
           glow: 'rgba(56, 189, 248, 0.85)',
-          rgbBottom: [8, 25, 62],
-          rgbMid: [14, 65, 138],
+          multiGradient: 'linear-gradient(to top, #08193e 0%, #0e418a 70%, #0284c7 100%)',
           swatch: 'linear-gradient(135deg, #0c1f4a, #0ea5e9)'
         },
         {
           id: 'pink-vivid',
           name: 'ชมพูสดใส',
           accent: '#f472b6',
+          accent2: '#ec4899',
+          accent3: '#a855f7',
           glow: 'rgba(244, 114, 182, 0.85)',
-          rgbBottom: [76, 10, 48],
-          rgbMid: [157, 23, 77],
+          multiGradient: 'linear-gradient(to top, #4c0a30 0%, #9d174d 68%, #db2777 100%)',
           swatch: 'linear-gradient(135deg, #500724, #ec4899)'
         },
         {
           id: 'red-breaking',
           name: 'แดงข่าวด่วน',
           accent: '#ef4444',
+          accent2: '#f97316',
+          accent3: '#facc15',
           glow: 'rgba(239, 68, 68, 0.85)',
-          rgbBottom: [64, 10, 14],
-          rgbMid: [153, 27, 27],
+          multiGradient: 'linear-gradient(to top, #400a0e 0%, #991b1b 70%, #dc2626 100%)',
           swatch: 'linear-gradient(135deg, #450a0a, #ef4444)'
         },
         {
           id: 'emerald-cyber',
           name: 'เขียวมรกตไซเบอร์',
           accent: '#34d399',
+          accent2: '#2dd4bf',
+          accent3: '#38bdf8',
           glow: 'rgba(52, 211, 153, 0.85)',
-          rgbBottom: [6, 44, 38],
-          rgbMid: [15, 104, 86],
+          multiGradient: 'linear-gradient(to top, #062c26 0%, #0f6856 70%, #059669 100%)',
           swatch: 'linear-gradient(135deg, #022c22, #10b981)'
         },
         {
           id: 'orange-energy',
           name: 'ส้มพลังงาน',
           accent: '#fb923c',
+          accent2: '#f59e0b',
+          accent3: '#ef4444',
           glow: 'rgba(251, 146, 60, 0.85)',
-          rgbBottom: [66, 26, 8],
-          rgbMid: [154, 52, 18],
+          multiGradient: 'linear-gradient(to top, #421a08 0%, #9a3412 70%, #ea580c 100%)',
           swatch: 'linear-gradient(135deg, #431407, #f97316)'
         },
         {
           id: 'gold-luxury',
           name: 'ทองหรูหรา',
           accent: '#facc15',
+          accent2: '#fbbf24',
+          accent3: '#f59e0b',
           glow: 'rgba(250, 204, 21, 0.8)',
-          rgbBottom: [20, 18, 14],
-          rgbMid: [66, 52, 16],
+          multiGradient: 'linear-gradient(to top, #14120e 0%, #423410 70%, #713f12 100%)',
           swatch: 'linear-gradient(135deg, #18181b, #eab308)'
         },
         {
           id: 'dark-minimal',
           name: 'ดำมินิมอล',
           accent: '#e2e8f0',
+          accent2: '#94a3b8',
+          accent3: '#cbd5e1',
           glow: 'rgba(226, 232, 240, 0.7)',
-          rgbBottom: [10, 14, 22],
-          rgbMid: [30, 41, 59],
+          multiGradient: 'linear-gradient(to top, #0a0e16 0%, #1e293b 75%, #334155 100%)',
           swatch: 'linear-gradient(135deg, #0f172a, #475569)'
         }
       ];
@@ -1397,14 +1575,15 @@
         ratio: '1:1',
         activeLayerId: 0,
         dragMode: 'frame', // 'frame' | 'image' for sub-layers
-        themeId: 'purple-tech',
+        themeId: 'cyber-cyan-purple',
+        decoStyle: 'circuit-hud',
         gradHeight: 48,
         gradOpacity: 94,
         text: {
           headline: '',
           caption: '',
           credit: '',
-          style: 'editorial',
+          style: 'cyber',
           fontFamily: '"Sukhumvit Set", "Noto Sans Thai", "Leelawadee UI", "Tahoma", sans-serif',
           headlineSize: 26,
           headlineColor: '#ffffff',
@@ -1438,7 +1617,7 @@
             y: 6,
             width: 34,
             aspectRatio: '1 / 1',
-            frameStyle: 'modern',
+            frameStyle: 'hud',
             zIndex: 10
           },
           {
@@ -1482,7 +1661,9 @@
       const bgImg = document.getElementById('bgImg');
       const canvasEmpty = document.getElementById('canvasEmpty');
       const subLayersContainer = document.getElementById('subLayersContainer');
+      const decoLayer = document.getElementById('decoLayer');
       const textOverlay = document.getElementById('textOverlay');
+      const textOverlayBg = document.getElementById('textOverlayBg');
       const previewHeadline = document.getElementById('previewHeadline');
       const previewCaption = document.getElementById('previewCaption');
       const previewCredit = document.getElementById('previewCredit');
@@ -1529,6 +1710,7 @@
       const creditColor = document.getElementById('creditColor');
 
       const themeGrid = document.getElementById('themeGrid');
+      const decoStyleGrid = document.getElementById('decoStyleGrid');
       const gradHeightRange = document.getElementById('gradHeightRange');
       const gradHeightVal = document.getElementById('gradHeightVal');
       const gradOpacityRange = document.getElementById('gradOpacityRange');
@@ -1597,10 +1779,28 @@
           btn.innerHTML = `<span class="theme-swatch" style="background:${th.swatch}"></span><span>${th.name}</span>`;
           btn.addEventListener('click', () => {
             state.themeId = th.id;
+            if (th.defaultDeco) {
+              state.decoStyle = th.defaultDeco;
+            }
             renderTheme();
             syncOptionStates();
           });
           themeGrid.appendChild(btn);
+        });
+
+        decoStyleGrid.innerHTML = '';
+        DECO_STYLES.forEach((ds) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-card';
+          btn.dataset.deco = ds.id;
+          btn.textContent = ds.name;
+          btn.addEventListener('click', () => {
+            state.decoStyle = ds.id;
+            renderDecorations();
+            syncOptionStates();
+          });
+          decoStyleGrid.appendChild(btn);
         });
       }
 
@@ -1615,20 +1815,109 @@
         themeGrid.querySelectorAll('.option-card').forEach((btn) => {
           btn.classList.toggle('active', state.themeId === btn.dataset.theme);
         });
+        decoStyleGrid.querySelectorAll('.option-card').forEach((btn) => {
+          btn.classList.toggle('active', state.decoStyle === btn.dataset.deco);
+        });
+      }
+
+      // Render Hi-Tech SVG Decorations
+      function renderDecorations() {
+        const style = state.decoStyle;
+        if (!style || style === 'none') {
+          decoLayer.innerHTML = '';
+          return;
+        }
+
+        const theme = getActiveTheme();
+        const c1 = theme.accent;
+        const c2 = theme.accent2 || theme.accent;
+        const c3 = theme.accent3 || c2;
+
+        const showCorners = style === 'hud-corners' || style === 'circuit-hud' || style === 'radar-hud' || style === 'full-hitech';
+        const showCircuit = style === 'circuit-hud' || style === 'full-hitech';
+        const showRadar = style === 'radar-hud' || style === 'full-hitech';
+
+        let parts = '';
+
+        if (showCorners) {
+          parts += `
+            <g opacity="0.92">
+              <path d="M 28 76 L 28 28 L 76 28" fill="none" stroke="url(#decoGradH)" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="88" cy="28" r="3.5" fill="${c3}"/>
+              <path d="M 28 940 L 28 972 L 62 972" fill="none" stroke="${c1}" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+              <line x1="20" y1="620" x2="980" y2="620" stroke="url(#decoGradLine)" stroke-width="1.6" opacity="0.65"/>
+            </g>`;
+        }
+
+        if (showCircuit) {
+          parts += `
+            <g opacity="0.78">
+              <path d="M 705 925 L 758 872 L 995 872" fill="none" stroke="${c1}" stroke-width="1.8"/>
+              <path d="M 750 985 L 828 907 L 995 907" fill="none" stroke="${c2}" stroke-width="1.8"/>
+              <path d="M 812 995 L 866 941 L 952 941 L 995 898" fill="none" stroke="${c3}" stroke-width="1.8"/>
+              <path d="M 878 820 L 995 820" fill="none" stroke="${c1}" stroke-width="1.5" opacity="0.75"/>
+              <circle cx="705" cy="925" r="4.5" fill="#ffffff" stroke="${c1}" stroke-width="2"/>
+              <circle cx="750" cy="985" r="4.5" fill="${c1}"/>
+              <circle cx="835" cy="872" r="4" fill="${c1}"/>
+              <circle cx="878" cy="820" r="3.5" fill="${c3}"/>
+              <g fill="#ffffff" opacity="0.35">
+                <circle cx="880" cy="760" r="2"/><circle cx="905" cy="760" r="2"/><circle cx="930" cy="760" r="2"/><circle cx="955" cy="760" r="2"/>
+                <circle cx="880" cy="785" r="2"/><circle cx="905" cy="785" r="2"/><circle cx="930" cy="785" r="2"/><circle cx="955" cy="785" r="2"/>
+                <circle cx="905" cy="810" r="2"/><circle cx="930" cy="810" r="2"/><circle cx="955" cy="810" r="2"/>
+                <circle cx="930" cy="835" r="2"/><circle cx="955" cy="835" r="2"/>
+              </g>
+            </g>`;
+        }
+
+        if (showRadar) {
+          parts += `
+            <g opacity="0.72">
+              <circle cx="960" cy="960" r="175" fill="none" stroke="url(#decoGradH)" stroke-width="1.8" stroke-dasharray="18 8"/>
+              <circle cx="960" cy="960" r="130" fill="none" stroke="${c2}" stroke-width="1.4" opacity="0.8"/>
+              <circle cx="960" cy="960" r="88" fill="none" stroke="${c1}" stroke-width="2" stroke-dasharray="45 14"/>
+              <circle cx="960" cy="960" r="46" fill="none" stroke="${c3}" stroke-width="1.5"/>
+              <path d="M 855 835 L 895 795 L 895 730 L 938 690" fill="none" stroke="${c1}" stroke-width="1.5" opacity="0.7"/>
+              <circle cx="895" cy="730" r="4" fill="${c1}"/>
+              <circle cx="855" cy="835" r="3.5" fill="${c3}"/>
+              <circle cx="775" cy="915" r="2.8" fill="#ffffff" opacity="0.8"/>
+              <circle cx="820" cy="765" r="2.2" fill="${c1}" opacity="0.85"/>
+              <circle cx="920" cy="780" r="3" fill="${c3}" opacity="0.75"/>
+            </g>`;
+        }
+
+        decoLayer.innerHTML = `
+          <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="decoGradH" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="${c1}"/>
+                <stop offset="55%" stop-color="${c2}"/>
+                <stop offset="100%" stop-color="${c3}"/>
+              </linearGradient>
+              <linearGradient id="decoGradLine" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="${c1}" stop-opacity="0"/>
+                <stop offset="22%" stop-color="${c1}" stop-opacity="0.9"/>
+                <stop offset="70%" stop-color="${c3}" stop-opacity="0.8"/>
+                <stop offset="100%" stop-color="${c3}" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            ${parts}
+          </svg>`;
       }
 
       // Render Theme Variables & Gradient Overlay
       function renderTheme() {
         const theme = getActiveTheme();
         artboard.style.setProperty('--theme-accent', theme.accent);
+        artboard.style.setProperty('--theme-accent-2', theme.accent2 || theme.accent);
+        artboard.style.setProperty('--theme-accent-3', theme.accent3 || theme.accent2 || theme.accent);
         artboard.style.setProperty('--theme-glow', theme.glow);
 
         const op = state.gradOpacity / 100;
-        const [bR, bG, bB] = theme.rgbBottom;
-        const [mR, mG, mB] = theme.rgbMid;
-
         textOverlay.style.minHeight = `${state.gradHeight}%`;
-        textOverlay.style.background = `linear-gradient(to top, rgba(${bR},${bG},${bB},${op}) 0%, rgba(${mR},${mG},${mB},${(op * 0.72).toFixed(2)}) 48%, rgba(${mR},${mG},${mB},${(op * 0.25).toFixed(2)}) 78%, rgba(${mR},${mG},${mB},0) 100%)`;
+        textOverlayBg.style.background = theme.multiGradient;
+        textOverlayBg.style.opacity = String(op);
+
+        renderDecorations();
       }
 
       // Render Background & Sub-layers
